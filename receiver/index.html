@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Zazz Media Console</title>
+    <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #000; }
+
+        /* CAF CSS VARIABLE OVERRIDES 
+           Using the 'Safe Harbor' method to skin the default interface.
+        */
+        :root {
+            /* 1. Track Title - Reduced to 52px to prevent mid-word wrapping */
+            --cast-player-title-font-size: 52px;
+            --cast-player-title-font-weight: 900;
+            --cast-player-title-color: #ffffff;
+
+            /* 2. Artist Name */
+            --cast-player-artist-font-size: 28px;
+            --cast-player-artist-color: #cccccc;
+
+            /* 3. Album Name / Channel Name (Liquid Metal Blue) */
+            --cast-player-album-font-size: 24px;
+            --cast-player-album-color: #00aaff;
+
+            /* System Branding Colors */
+            --cast-player-background-color: #000000;
+            --cast-player-brand-color: #00aaff;
+        }
+
+        cast-media-player {
+            width: 100vw;
+            height: 100vh;
+            --background-color: #000;
+        }
+    </style>
+</head>
+<body>
+    <cast-media-player></cast-media-player>
+    <script>
+        const context = cast.framework.CastReceiverContext.getInstance();
+        const playerManager = context.getPlayerManager();
+        const ZMC_BASE = "http://YOUR_SERVER_IP:8080";
+
+        // STABLE REV 112 AUDIO LOGIC
+        playerManager.setMessageInterceptor(
+            cast.framework.messages.MessageType.LOAD,
+            loadRequestData => {
+                if (loadRequestData.media) {
+                    loadRequestData.media.streamType = cast.framework.messages.StreamType.LIVE;
+                    loadRequestData.media.contentType = "audio/aac";
+                }
+                return loadRequestData;
+            }
+        );
+
+        context.start();
+
+        let lastTitle = "";
+        
+        async function pollMetadata() {
+            try {
+                const response = await fetch(ZMC_BASE + "/current_metadata?t=" + Date.now());
+                if (!response.ok) return;
+                const data = await response.json();
+
+                if (data.title && data.title !== lastTitle) {
+                    let mediaInfo = playerManager.getMediaInformation();
+                    
+                    if (!mediaInfo) {
+                        mediaInfo = new cast.framework.messages.MediaInformation();
+                        mediaInfo.streamType = cast.framework.messages.StreamType.LIVE;
+                        mediaInfo.contentType = "audio/aac";
+                    }
+
+                    const metadata = new cast.framework.messages.MusicTrackMediaMetadata();
+                    metadata.title = data.title;
+                    metadata.artist = data.artist || "SiriusXM";
+                    // Using Album field for Channel Identity as it often acts as a header in CAF
+                    metadata.albumName = (data.channel_name || "Liquid Metal").toUpperCase();
+
+                    if (data.art_url) { 
+                        metadata.images = [{url: data.art_url}]; 
+                    }
+
+                    mediaInfo.metadata = metadata;
+                    playerManager.setMediaInformation(mediaInfo, true);
+                    lastTitle = data.title;
+                }
+            } catch (e) { }
+        }
+
+        // Poll every 3 seconds
+        setInterval(pollMetadata, 3000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+aiohttp
+fastapi
+pychromecast
+python-dotenv
+uvicorn
+
+# Install sxm-player separately with the [player] extra (see README.md):
+# pip install "sxm[player] @ git+https://github.com/AngellusMortis/sxm-player.git@4bfe32533b8d"
+# Note: commit 80f3702+ on master already includes patches/sxm_payloads_art_show.patch.

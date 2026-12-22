@@ -1,0 +1,16 @@
+{
+  "name": "ZazzBot Media Console",
+  "short_name": "ZazzConsole",
+  "description": "SiriusXM Streaming & Cast Controller for the ZazzBot Suite",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0c0c0c",
+  "theme_color": "#0c0c0c",
+  "icons": [
+    {
+      "src": "/static/zmc.ico",
+      "sizes": "64x64 32x32 24x24 16x16",
+      "type": "image/x-icon"
+    }
+  ]
+}
