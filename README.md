@@ -1,4 +1,4 @@
-# ZMC (ZazzBot Media Console)
+# ZazzBot Media Console (ZMC)
 
 A lightweight, self-hosted web controller for streaming SiriusXM to Google Cast devices and speaker groups on your local network. Built on FastAPI and [AngellusMortis/sxm-player](https://github.com/AngellusMortis/sxm-player).
 
