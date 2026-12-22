@@ -6,6 +6,17 @@ A lightweight, self-hosted web controller for streaming SiriusXM to Google Cast 
 
 > **Personal Use Notice:** ZMC is intended solely for personal, private listening on your own local network using your own active SiriusXM subscription. It is not affiliated with, endorsed by, or supported by SiriusXM or Google.
 
+## Why ZMC?
+
+Casting SiriusXM natively from a phone, tablet, or browser to Google Cast devices is notoriously flaky: on continuous live streams, Google Cast's Default Media Receiver frequently leaves displays frozen on the first song's title and artwork long after the track has moved on, and some Cast receivers also suffer from stuttering or disconnects.
+
+ZMC works around this by running a local backend and custom Cast receiver that:
+
+- Stream the channel locally via `sxm-player` and FFmpeg instead of relying on a mobile device's cast session
+- Poll live track, show, and artwork metadata independently from the audio stream
+- Align metadata and artwork changes with the live audio buffer using `played_at_ms` (`METADATA_LAG_SEC`)
+- Push fresh now-playing info and album/show artwork to Cast displays on every track change
+
 ## Features
 
 - Web dashboard (with basic PWA support) for controlling playback on local Google Cast devices and speaker groups
