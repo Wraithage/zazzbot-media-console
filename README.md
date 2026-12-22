@@ -70,7 +70,7 @@ ZMC works around this by running a local backend and custom Cast receiver that:
 
    ```bash
    SITE_PACKAGES=$(python3 -c "import site; print(site.getsitepackages()[0])")
-   patch -p1 -d "$SITE_PACKAGES" < patches/sxm_payloads_art_show.patch
+   patch -p2 -d "$SITE_PACKAGES" < patches/sxm_payloads_art_show.patch
    ```
 
    **Upstream status:** This patch was merged into `AngellusMortis/sxm-player` in [PR #21](https://github.com/AngellusMortis/sxm-player/pull/21) (commit `80f3702`, closing [issue #20](https://github.com/AngellusMortis/sxm-player/issues/20)). Once upstream publishes a new tagged release on PyPI (or if you choose to install commit `80f3702` or newer directly), this patch is no longer needed.

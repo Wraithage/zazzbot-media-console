@@ -2,7 +2,7 @@ aiohttp
 fastapi
 pychromecast
 python-dotenv
-uvicorn
+uvicorn[standard]
 
 # Install sxm-player separately with the [player] extra (see README.md):
 # pip install "sxm[player] @ git+https://github.com/AngellusMortis/sxm-player.git@4bfe32533b8d"
