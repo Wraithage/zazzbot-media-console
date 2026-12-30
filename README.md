@@ -2,7 +2,7 @@
 
 A lightweight, self-hosted web controller for streaming SiriusXM to Google Cast devices and speaker groups on your local network. Built on FastAPI and [AngellusMortis/sxm-player](https://github.com/AngellusMortis/sxm-player).
 
-**Current version:** `0.72.0`
+**Current version:** `0.73.0`
 
 > **Personal Use Notice:** ZMC is intended solely for personal, private listening on your own local network using your own active SiriusXM subscription. It is not affiliated with, endorsed by, or supported by SiriusXM or Google.
 
@@ -28,11 +28,10 @@ ZMC works around this by running a local backend and custom Cast receiver that:
 
 ## Prerequisites
 
-- **Python 3.10+** (tested on Python 3.13)
+- **Python 3.12+** (tested on Python 3.13; required by `sxm-player` 0.3.0+)
 - **ffmpeg** installed and available in `PATH`
 - **Active SiriusXM subscription** (username and password)
 - **Google Cast custom receiver App ID** (optional, registered in the [Google Cast SDK Developer Console](https://cast.google.com/publish/) pointing to `http://<YOUR_SERVER_IP>:8080/receiver/index.html`)
-- **patch** utility (only if applying the included `sxm-player` patch to commit `4bfe32533b8d`)
 
 ## Installation
 
@@ -50,30 +49,13 @@ ZMC works around this by running a local backend and custom Cast receiver that:
    source venv/bin/activate
    ```
 
-3. **Install Python dependencies:**
+3. **Install Python dependencies (including `sxm-player[player]`):**
 
    ```bash
    pip install -r requirements.txt
    ```
 
-4. **Install `sxm-player` (with the `[player]` extra):**
-
-   At the time of ZMC `0.72.0`, PyPI still hosts an older archived release (`0.2.9`), so `sxm-player` must be installed directly from GitHub with the `[player]` extra:
-
-   ```bash
-   pip install "sxm[player] @ git+https://github.com/AngellusMortis/sxm-player.git@4bfe32533b8d"
-   ```
-
-   ### Applying the `now-playing` metadata patch
-
-   ZMC expects `show_title` and `images` from `/api/channels/{id}/now-playing/`. On commit `4bfe32533b8d`, apply the included patch inside your virtual environment:
-
-   ```bash
-   SITE_PACKAGES=$(python3 -c "import site; print(site.getsitepackages()[0])")
-   patch -p2 -d "$SITE_PACKAGES" < patches/sxm_payloads_art_show.patch
-   ```
-
-   **Upstream status:** This patch was merged into `AngellusMortis/sxm-player` in [PR #21](https://github.com/AngellusMortis/sxm-player/pull/21) (commit `80f3702`, closing [issue #20](https://github.com/AngellusMortis/sxm-player/issues/20)). Once upstream publishes a new tagged release on PyPI (or if you choose to install commit `80f3702` or newer directly), this patch is no longer needed.
+   `sxm-player` `0.3.1+` is available directly on PyPI and includes the `show_title` and `images` fields on `/api/channels/{id}/now-playing/` ([PR #21](https://github.com/AngellusMortis/sxm-player/pull/21)) as well as the startup worker race fix ([issue #22](https://github.com/AngellusMortis/sxm-player/issues/22)) natively—no local patches are required.
 
 ## Configuration
 

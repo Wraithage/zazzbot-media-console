@@ -422,7 +422,7 @@ class ZazzOrchestrator:
             return "", ""
             
         try:
-            headers = {"User-Agent": "ZazzBotMediaConsole/0.72.0 ( https://github.com/Wraithage/zazzbot-media-console )"}
+            headers = {"User-Agent": "ZazzBotMediaConsole/0.73.0 ( https://github.com/Wraithage/zazzbot-media-console )"}
             query = f'artist:"{artist}" AND recording:"{title}"'
             url_search = f"https://musicbrainz.org/ws/2/recording/?query={urllib.parse.quote(query)}&fmt=json"
             
